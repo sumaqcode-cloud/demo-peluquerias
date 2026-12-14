@@ -1142,11 +1142,11 @@ function renderFooter() {
                 <p>
                     © ${new Date().getFullYear()}
                     ${config.business.name}.
-                    Todos los derechos reservados.
+                    Negocio ficticio de demostración.
                 </p>
 
                 <p>
-                    Sitio web desarrollado por SumaqCode
+                    <span class="demo-credit">Demo creada por <a href="https://sumaqcodestudio.com/" target="_blank" rel="noopener">SumaqCodeStudio</a> · ¿Quieres una así? <a href="https://wa.me/51945625991?text=Hola%2C%20vi%20la%20demo%20de%20peluquer%C3%ADa%20y%20quiero%20una%20web%20as%C3%AD" target="_blank" rel="noopener">Escríbenos</a></span>
                 </p>
 
             </div>
