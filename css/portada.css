@@ -1,0 +1,49 @@
+/* Portada: un trabajo real del salón en grande y los demás para cambiarlo */
+#hero { display: block; min-height: 0; padding: 0; background: #2a1530; color: #f6ecf3; }
+.espejo { display: grid; grid-template-columns: 1fr 1fr; height: min(calc(100svh - 80px), 840px); min-height: 580px; }
+.espejo-foto { position: relative; margin: 0; overflow: hidden; background: #1c0e20; }
+.espejo-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: opacity .35s ease; }
+.espejo-foto figcaption {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    padding: 8px 14px;
+    background: rgba(28, 14, 32, .75);
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 600;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+}
+.espejo-texto { align-self: center; padding: 48px clamp(24px, 5vw, 72px); max-width: 620px; }
+.espejo-texto h1 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
+    line-height: .98;
+    color: #fff;
+    margin: 0 0 18px;
+}
+.espejo-texto > p { color: #d9c6d6; font-size: 1.05rem; margin: 0 0 28px; max-width: 44ch; }
+
+.looks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 30px; }
+.look { border: 0; padding: 0; background: none; color: #d9c6d6; font: inherit; font-size: .78rem; font-weight: 600; text-align: left; cursor: pointer; }
+.look img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; margin-bottom: 6px; outline: 2px solid transparent; outline-offset: 3px; transition: outline-color .2s ease, transform .2s ease; }
+.look:hover img { transform: translateY(-2px); }
+.look.is-active { color: #fff; }
+.look.is-active img { outline-color: #e9a3c9; }
+.look:focus-visible { outline: none; }
+.look:focus-visible img { outline-color: #fff; }
+
+.espejo-texto .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+    .espejo { grid-template-columns: 1fr; height: auto; min-height: 0; }
+    .espejo-foto { height: 62svh; min-height: 360px; }
+    .espejo-texto { padding: 30px 20px 48px; }
+    .looks { gap: 8px; }
+}
+.look { display: flex; flex-direction: column; align-self: start; }
+.espejo-texto .btn-primary { background: #e9a3c9; color: #2a1530; border-color: #e9a3c9; }
+.espejo-texto .btn-primary:hover { background: #f4c3de; border-color: #f4c3de; }
+.espejo-texto .btn-secondary { color: #fff; border-color: rgba(255, 255, 255, .5); background: transparent; }

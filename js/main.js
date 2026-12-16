@@ -196,63 +196,52 @@ function renderHero() {
         return;
     }
 
+    const looks = hero.looks || [];
+    const first = looks[0] || { image: hero.image, name: "" };
+
     container.innerHTML = `
+        <div class="espejo">
+            <figure class="espejo-foto">
+                <img src="${first.image}" alt="${first.alt || first.name}" data-look-img fetchpriority="high">
+                <figcaption data-look-name>${first.name}</figcaption>
+            </figure>
 
-        <div class="hero-background">
+            <div class="espejo-texto">
+                <h1>${hero.title || config.business.tagline || ""}</h1>
+                <p>${hero.subtitle || ""}</p>
 
-            ${
-                hero.image
-                ? `
-                    <img
-                        src="${hero.image}"
-                        alt="${config.business.name}"
-                        class="hero-image"
-                    >
-                `
-                : ""
-            }
-
-        </div>
-
-
-        <div class="hero-overlay"></div>
-
-
-        <div class="container hero-content">
-
-            <div class="hero-text">
-
-                <span class="hero-label">
-                    ${config.business.type || ""}
-                </span>
-
-                <h1>
-                    ${hero.title || config.business.tagline || ""}
-                </h1>
-
-                <p>
-                    ${hero.subtitle || ""}
-                </p>
-
-
-                <div class="hero-actions">
-
-                    ${renderButton(
-                        hero.primaryButton,
-                        "btn btn-primary"
-                    )}
-
-                    ${renderButton(
-                        hero.secondaryButton,
-                        "btn btn-secondary"
-                    )}
-
+                <div class="looks" role="group" aria-label="Trabajos del salón">
+                    ${looks.map((look, i) => `
+                        <button type="button" class="look${i === 0 ? " is-active" : ""}" data-look="${i}" aria-pressed="${i === 0}">
+                            <img src="${look.image}" alt="" loading="lazy">
+                            <span>${look.name}</span>
+                        </button>
+                    `).join("")}
                 </div>
 
+                <div class="hero-actions">
+                    ${renderButton(hero.primaryButton, "btn btn-primary")}
+                    ${renderButton(hero.secondaryButton, "btn btn-secondary")}
+                </div>
             </div>
-
         </div>
     `;
+
+    const img = container.querySelector("[data-look-img]");
+    const name = container.querySelector("[data-look-name]");
+
+    container.querySelectorAll("[data-look]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const look = looks[Number(btn.dataset.look)];
+            img.src = look.image;
+            img.alt = look.alt || look.name;
+            name.textContent = look.name;
+            container.querySelectorAll("[data-look]").forEach((b) => {
+                b.classList.toggle("is-active", b === btn);
+                b.setAttribute("aria-pressed", b === btn);
+            });
+        });
+    });
 }
 
 

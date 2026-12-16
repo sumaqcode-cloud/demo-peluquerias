@@ -55,12 +55,20 @@ window.siteConfig = {
 
     hero: {
 
-        title: "Tu cabello. Tu color. Tu mejor versión.",
+        title: "Tu color, como lo imaginaste.",
 
         subtitle:
-            "Realzamos tu estilo con color, técnica y asesoría personalizada.",
+            "Balayage, color fantasía y cortes con asesoría antes de empezar. Estos son trabajos de nuestro salón.",
 
         image: "assets/images/hero/hero.webp",
+
+        /* Trabajos que se muestran en la portada (el primero sale grande) */
+        looks: [
+            { name: "Color violeta", image: "assets/images/gallery/color-morado.webp", alt: "Cabello largo teñido de violeta, visto de espaldas" },
+            { name: "Balayage con ondas", image: "assets/images/gallery/balayage-ondas.webp", alt: "Clienta con balayage y ondas" },
+            { name: "Cobrizo", image: "assets/images/gallery/color-cobrizo.webp", alt: "Clienta con cabello cobrizo" },
+            { name: "Rojo intenso", image: "assets/images/gallery/color-rojo.webp", alt: "Corte corto teñido de rojo" }
+        ],
 
         primaryButton: {
             text: "Reservar cita",
