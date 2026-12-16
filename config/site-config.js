@@ -386,7 +386,7 @@ window.siteConfig = {
 
                 role: "Especialista",
 
-                image: "assets/images/team/member-01.jpg",
+                image: "",
 
                 description: ""
             }
@@ -406,7 +406,7 @@ window.siteConfig = {
         description:
             "Formación especializada para profesionales interesados en perfeccionar sus conocimientos en color.",
 
-        image: "assets/images/academy/academy.jpg",
+        image: "",
 
         button: {
             text: "Conocer la academia",
